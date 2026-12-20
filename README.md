@@ -1,68 +1,109 @@
-# App Mobile Supermercado
 
-`CIÊNCIA DA COMPUTAÇÃO`
+# melhorcompra 🛒
 
-`TAI - II`
+**Encontre as melhores ofertas. Compare preços. Economize de verdade.**
 
-## Integrantes
+O **melhorcompra** é uma aplicação mobile desenvolvida para centralizar ofertas e promoções de supermercados em uma única plataforma.
 
+A proposta é facilitar o acesso dos consumidores às promoções disponibilizadas pelos supermercados cadastrados, permitindo consultar produtos, pesquisar ofertas e encontrar oportunidades de economia sem precisar acessar individualmente os canais de cada estabelecimento.
 
-* José Mateus F. de O. Paula
-* Yuta Katagiri
-* Leandro A. de Oliveira
-* Felipe T. G. de Oliveira
-* Benjamin Jacob Gonçalves
+O projeto surgiu inicialmente como uma iniciativa acadêmica e evoluiu para um projeto independente, com foco no desenvolvimento de uma solução real, escalável e orientada às necessidades dos consumidores e dos estabelecimentos comerciais.
 
-## Orientadores
+---
 
-* Diego
-* Udo
-* Kleber
+## 🎯 Objetivo
 
-## Instruções de utilização
+Desenvolver uma plataforma que conecte consumidores e supermercados, tornando a divulgação e a consulta de promoções mais simples, acessível e organizada.
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+O melhorcompra busca centralizar informações de diferentes estabelecimentos, proporcionando uma experiência prática para quem deseja acompanhar ofertas e tomar decisões de compra mais conscientes.
 
-# Documentação
+## ✨ Funcionalidades
 
-<ol>
-<li><a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto</a></li>
-<li><a href="docs/02-Especificação do Projeto.md"> Especificação do Projeto</a></li>
-<li><a href="docs/03-Metodologia.md"> Metodologia</a></li>
-<li><a href="docs/04-Projeto de Interface.md"> Projeto de Interface</a></li>
-<li><a href="docs/05-Arquitetura da Solução.md"> Arquitetura da Solução</a></li>
-<li><a href="docs/06-Template Padrão da Aplicação.md"> Template Padrão da Aplicação</a></li>
-<li><a href="docs/07-Programação de Funcionalidades.md"> Programação de Funcionalidades</a></li>
-<li><a href="docs/08-Plano de Testes de Software.md"> Plano de Testes de Software</a></li>
-<li><a href="docs/09-Registro de Testes de Software.md"> Registro de Testes de Software</a></li>
-<li><a href="docs/10-Plano de Testes de Usabilidade.md"> Plano de Testes de Usabilidade</a></li>
-<li><a href="docs/11-Registro de Testes de Usabilidade.md"> Registro de Testes de Usabilidade</a></li>
-<li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
-<li><a href="docs/13-Referências.md"> Referências</a></li>
-</ol>
+A aplicação está estruturada em quatro áreas principais:
 
-# Código
+### Ofertas
+- Catálogo centralizado de promoções ativas.
+- Destaque para ofertas dos supermercados cadastrados.
+- Exibição de produtos, preços e descontos.
+- Consulta das condições e validade das promoções.
 
-<li><a href="src/README.md"> Código Fonte</a></li>
+### Busca
+- Pesquisa de produtos.
+- Navegação por categorias.
+- Localização de ofertas disponíveis.
+- Consulta e comparação de preços entre estabelecimentos.
 
-# Apresentaçãox
+### Mercados
+- Listagem de supermercados cadastrados.
+- Consulta dos estabelecimentos disponíveis.
+- Acesso às ofertas de cada supermercado.
 
+### Meu perfil
+- Gerenciamento da conta do usuário.
+- Produtos favoritos.
+- Notificações de ofertas.
+- Histórico de pesquisas.
+- Preferências e configurações.
 
-<li><a href="presentation/README.md"> Apresentação da solução</a></li>
+*As funcionalidades serão implementadas e disponibilizadas progressivamente durante o desenvolvimento.*
 
-## Alunos
+---
 
-* José Mateus F. de O. Paula
-<img width="737" height="1600" alt="WhatsApp Image 2026-12-16 at 16 03 49" src="https://github.com/user-attachments/assets/67751c61-e20d-4a61-a66c-ef3877043627" />
+## 🏗️ Desenvolvimento
 
-* Felipe T. G. de Oliveira
-<img width="960" height="1280" alt="WhatsApp Image 2026-12-16 at 15 22 37" src="https://github.com/user-attachments/assets/6f09bb2e-09c7-4474-a336-4e166b5cfec9" />
+O projeto está em desenvolvimento contínuo, com foco em organização de código, qualidade de software, experiência do usuário e evolução da arquitetura.
 
-* Leandro A. de Oliveira
-<img width="1200" height="1600" alt="WhatsApp Image 2026-12-16 at 15 13 04" src="https://github.com/user-attachments/assets/9d7b41f4-78fc-4078-aba2-d389f9bea6d2" />
+As próximas etapas envolvem a implementação das funcionalidades, integração com os dados dos estabelecimentos cadastrados, testes e aprimoramento da experiência mobile.
 
-* Yuta Katagiri
-<img width="1200" height="1600" alt="WhatsApp Image 2026-12-16 at 15 15 51(1)" src="https://github.com/user-attachments/assets/1a2aaad8-6df7-467d-b1ee-d7724d6fdab3" />
+## 📚 Documentação
 
+A documentação técnica e funcional do projeto está organizada no diretório `docs/`.
 
+| Documento | Descrição |
+|---|---|
+| [Documentação de Contexto](docs/01-Documentação%20de%20Contexto.md) | Contextualização e definição do problema |
+| [Especificação do Projeto](docs/02-Especificação%20do%20Projeto.md) | Requisitos e funcionalidades |
+| [Metodologia](docs/03-Metodologia.md) | Organização e metodologia de desenvolvimento |
+| [Projeto de Interface](docs/04-Projeto%20de%20Interface.md) | Estrutura e experiência das interfaces |
+| [Arquitetura da Solução](docs/05-Arquitetura%20da%20Solução.md) | Organização e arquitetura do sistema |
+| [Template da Aplicação](docs/06-Template%20Padrão%20da%20Aplicação.md) | Estrutura inicial da aplicação |
+| [Programação de Funcionalidades](docs/07-Programação%20de%20Funcionalidades.md) | Implementação das funcionalidades |
+| [Plano de Testes de Software](docs/08-Plano%20de%20Testes%20de%20Software.md) | Planejamento dos testes |
+| [Registro de Testes de Software](docs/09-Registro%20de%20Testes%20de%20Software.md) | Resultados dos testes |
+| [Plano de Testes de Usabilidade](docs/10-Plano%20de%20Testes%20de%20Usabilidade.md) | Planejamento dos testes de usabilidade |
+| [Registro de Testes de Usabilidade](docs/11-Registro%20de%20Testes%20de%20Usabilidade.md) | Resultados dos testes de usabilidade |
+| [Apresentação do Projeto](docs/12-Apresentação%20do%20Projeto.md) | Visão geral da solução |
+| [Referências](docs/13-Referências.md) | Fontes e materiais de referência |
 
+## 💻 Código-fonte
+
+O código-fonte da aplicação está disponível no diretório:
+
+[`src/`](src/README.md)
+
+## 📊 Apresentação
+
+Materiais de apresentação e informações complementares sobre a solução:
+
+[`presentation/`](presentation/README.md)
+
+---
+
+## 👥 Equipe
+
+Projeto desenvolvido por:
+
+- **José Mateus F. de O. Paula**
+- **Yuta Katagiri**
+
+---
+
+## 📌 Status do projeto
+
+**Em desenvolvimento.**
+
+O melhorcompra está em evolução contínua, com novas funcionalidades, melhorias técnicas e aprimoramentos sendo desenvolvidos progressivamente.
+
+---
+
+*melhorcompra — Compare. Economize. Compre melhor.*
