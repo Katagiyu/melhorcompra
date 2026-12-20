@@ -1,0 +1,6 @@
+selenium
+supabase
+python-dotenv
+google-genai
+requests
+pillow

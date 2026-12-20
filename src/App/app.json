@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "projeto-tai-ii---eng-aplicacoes-moveis",
+    "slug": "snack-70140654-fb63-4265-85e5-aa9feee3412c",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.zemateus4.snack70140654fb63426585e5aa9feee3412c"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1e0b2cc9-2189-408c-b40a-1e2909923711"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# gerados pelo coletor
+recortes_preenchimento/
+resultado_*.csv
+galeria_*.html
+
+# ambientes
+.venv/
+venv/
+node_modules/
+.expo/
