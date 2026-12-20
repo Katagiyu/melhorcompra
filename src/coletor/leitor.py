@@ -43,7 +43,7 @@ VALIDADE_PADRAO_DIAS = 7  # usado quando o panfleto nao informa ate quando vale
 PAUSA_ENTRE_CHAMADAS = 8  # segundos; a faixa gratuita tem limite de chamadas por minuto
 MAX_MARCAS_NO_PROMPT = 300  # quantas marcas ja cadastradas vao no prompt
 FALHAS_COTA_PARA_PARAR = 3  # quantas falhas de cota diaria seguidas encerram a execucao
-PROMPT = (Path(__file__).parent / "prompt_panfleto.txt").read_text(encoding="utf-8")
+PROMPT = (Path(__file__).parent / "prompts" / "panfleto.txt").read_text(encoding="utf-8")
 
 # validacao das caixas de imagem (escala 0-1000 do Gemini)
 CAIXA_LADO_MIN = 40  # lado menor que 4% da imagem: provavelmente nao e uma foto de produto
@@ -265,7 +265,7 @@ def recortar_produto(foto, caixa):
     return saida.getvalue()
 
 
-def salvar_imagem_produto(sb, produto, foto, caixa, tipo_foto):
+def salvar_imagem_produto(sb, produto, foto, caixa, tipo_foto=None):
     """Sobe o recorte para o bucket `produtos` e grava o caminho no produto.
     Grava se o produto ainda nao tem imagem, ou se a nova e foto de embalagem e a atual nao era.
     Nunca derruba a leitura do panfleto."""
