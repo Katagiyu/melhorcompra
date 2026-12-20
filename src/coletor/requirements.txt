@@ -1,6 +1,6 @@
-selenium
-supabase
-python-dotenv
-google-genai
-requests
-pillow
+selenium==4.52.0
+supabase==2.34.1
+python-dotenv==1.2.4
+google-genai==3.0.0
+requests==2.34.2
+pillow==13.0.0
