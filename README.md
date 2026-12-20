@@ -1,109 +1,177 @@
+<div align="center">
 
-# melhorcompra 🛒
+# MelhorCompra
 
-**Encontre as melhores ofertas. Compare preços. Economize de verdade.**
+**Compare os preços dos supermercados da sua cidade em um só lugar.**
 
-O **melhorcompra** é uma aplicação mobile desenvolvida para centralizar ofertas e promoções de supermercados em uma única plataforma.
+App móvel e coletor automático que transformam os panfletos de ofertas publicados no Instagram em dados organizados e comparáveis.
 
-A proposta é facilitar o acesso dos consumidores às promoções disponibilizadas pelos supermercados cadastrados, permitindo consultar produtos, pesquisar ofertas e encontrar oportunidades de economia sem precisar acessar individualmente os canais de cada estabelecimento.
+![React Native](https://img.shields.io/badge/React_Native-Expo-000020?logo=expo&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)
+![Status](https://img.shields.io/badge/status-em_desenvolvimento-orange)
 
-O projeto surgiu inicialmente como uma iniciativa acadêmica e evoluiu para um projeto independente, com foco no desenvolvimento de uma solução real, escalável e orientada às necessidades dos consumidores e dos estabelecimentos comerciais.
-
----
-
-## 🎯 Objetivo
-
-Desenvolver uma plataforma que conecte consumidores e supermercados, tornando a divulgação e a consulta de promoções mais simples, acessível e organizada.
-
-O melhorcompra busca centralizar informações de diferentes estabelecimentos, proporcionando uma experiência prática para quem deseja acompanhar ofertas e tomar decisões de compra mais conscientes.
-
-## ✨ Funcionalidades
-
-A aplicação está estruturada em quatro áreas principais:
-
-### Ofertas
-- Catálogo centralizado de promoções ativas.
-- Destaque para ofertas dos supermercados cadastrados.
-- Exibição de produtos, preços e descontos.
-- Consulta das condições e validade das promoções.
-
-### Busca
-- Pesquisa de produtos.
-- Navegação por categorias.
-- Localização de ofertas disponíveis.
-- Consulta e comparação de preços entre estabelecimentos.
-
-### Mercados
-- Listagem de supermercados cadastrados.
-- Consulta dos estabelecimentos disponíveis.
-- Acesso às ofertas de cada supermercado.
-
-### Meu perfil
-- Gerenciamento da conta do usuário.
-- Produtos favoritos.
-- Notificações de ofertas.
-- Histórico de pesquisas.
-- Preferências e configurações.
-
-*As funcionalidades serão implementadas e disponibilizadas progressivamente durante o desenvolvimento.*
+</div>
 
 ---
 
-## 🏗️ Desenvolvimento
+## Sobre o projeto
 
-O projeto está em desenvolvimento contínuo, com foco em organização de código, qualidade de software, experiência do usuário e evolução da arquitetura.
+Em Poços de Caldas (MG), as ofertas dos supermercados são divulgadas em panfletos que circulam como imagens nos perfis do Instagram de cada mercado. Para saber onde um produto está mais barato, a pessoa precisa abrir vários perfis, passar por dezenas de imagens e comparar os preços de cabeça.
 
-As próximas etapas envolvem a implementação das funcionalidades, integração com os dados dos estabelecimentos cadastrados, testes e aprimoramento da experiência mobile.
+O **MelhorCompra** automatiza esse trabalho: um coletor baixa os panfletos, uma IA lê as imagens e extrai cada oferta (produto, marca, peso, preço e condições), e o aplicativo mostra tudo de forma pesquisável, com o preço do mesmo produto em cada mercado.
 
-## 📚 Documentação
+O projeto nasceu como trabalho integrador do curso de Ciência da Computação da PUC Minas (2026) e segue em desenvolvimento pelos autores.
 
-A documentação técnica e funcional do projeto está organizada no diretório `docs/`.
+## Funcionalidades
 
-| Documento | Descrição |
+### Aplicativo
+
+- Cadastro e login com e-mail e senha
+- Ofertas atuais dos supermercados
+- Busca de produtos e página de detalhes de cada produto
+- Lista de supermercados com a página de cada mercado
+- Lista de interesse e produtos favoritos
+- Perfil do usuário
+
+### Coletor de panfletos
+
+- Coleta automática dos panfletos recentes (últimos 7 dias) de perfis públicos de supermercados, incluindo carrosséis com até 20 imagens
+- Leitura das imagens com o Gemini, que devolve as ofertas em JSON estruturado: produto, marca, quantidade e unidade, preço de varejo, de clube, de atacado e "de/por", condições da oferta, variações e categoria
+- Normalização dos dados e chave única por produto (nome, marca e quantidade), para o mesmo item de mercados diferentes cair no mesmo cadastro
+- Recorte automático da foto de cada produto direto do panfleto, com validação das áreas recortadas
+- Ofertas com baixa confiança de leitura são descartadas em vez de gravadas com valores incertos
+- Tratamento dos limites da API: tentativas com espera crescente e interrupção quando a cota diária acaba
+- Ferramentas de apoio: limpeza de dados antigos, envio manual de panfletos e galeria para conferir as imagens gravadas
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    IG[Perfis de supermercados<br/>no Instagram] -->|Selenium| C[coleta.py]
+    C -->|imagens| ST[(Supabase Storage)]
+    C -->|panfleto pendente| DB[(Supabase Postgres)]
+    ST --> L[leitor.py]
+    DB --> L
+    L -->|imagem + prompt| G[Gemini]
+    G -->|JSON das ofertas| L
+    L -->|produtos, ofertas e fotos| DB
+    L -->|recortes| ST
+    DB --> A[App React Native / Expo]
+    ST --> A
+```
+
+1. `coleta.py` percorre os perfis dos mercados, baixa as imagens dos panfletos recentes e registra cada uma como pendente.
+2. `leitor.py` envia cada imagem ao Gemini com um prompt de extração e grava produtos e ofertas no banco.
+3. As fotos dos produtos são recortadas do próprio panfleto e guardadas no Storage.
+4. O app consulta o Supabase e exibe as ofertas.
+
+## Tecnologias
+
+| Camada | Tecnologias |
 |---|---|
-| [Documentação de Contexto](docs/01-Documentação%20de%20Contexto.md) | Contextualização e definição do problema |
-| [Especificação do Projeto](docs/02-Especificação%20do%20Projeto.md) | Requisitos e funcionalidades |
-| [Metodologia](docs/03-Metodologia.md) | Organização e metodologia de desenvolvimento |
-| [Projeto de Interface](docs/04-Projeto%20de%20Interface.md) | Estrutura e experiência das interfaces |
-| [Arquitetura da Solução](docs/05-Arquitetura%20da%20Solução.md) | Organização e arquitetura do sistema |
-| [Template da Aplicação](docs/06-Template%20Padrão%20da%20Aplicação.md) | Estrutura inicial da aplicação |
-| [Programação de Funcionalidades](docs/07-Programação%20de%20Funcionalidades.md) | Implementação das funcionalidades |
-| [Plano de Testes de Software](docs/08-Plano%20de%20Testes%20de%20Software.md) | Planejamento dos testes |
-| [Registro de Testes de Software](docs/09-Registro%20de%20Testes%20de%20Software.md) | Resultados dos testes |
-| [Plano de Testes de Usabilidade](docs/10-Plano%20de%20Testes%20de%20Usabilidade.md) | Planejamento dos testes de usabilidade |
-| [Registro de Testes de Usabilidade](docs/11-Registro%20de%20Testes%20de%20Usabilidade.md) | Resultados dos testes de usabilidade |
-| [Apresentação do Projeto](docs/12-Apresentação%20do%20Projeto.md) | Visão geral da solução |
-| [Referências](docs/13-Referências.md) | Fontes e materiais de referência |
+| App | React Native, Expo, `@supabase/supabase-js`, AsyncStorage |
+| Coletor | Python, Selenium, Pillow, `google-genai`, `supabase-py`, `python-dotenv` |
+| Dados | Supabase (PostgreSQL, Auth e Storage) |
+| IA | Google Gemini (leitura de imagens) |
 
-## 💻 Código-fonte
+## Estrutura do repositório
 
-O código-fonte da aplicação está disponível no diretório:
+```
+.
+├── src/
+│   ├── App/        # aplicativo React Native (Expo)
+│   └── coletor/    # coleta, leitura dos panfletos e ferramentas de apoio
+└── README.md
+```
 
-[`src/`](src/README.md)
+## Como executar
 
-## 📊 Apresentação
+### Pré-requisitos
 
-Materiais de apresentação e informações complementares sobre a solução:
+- Node.js e npm
+- Python 3.10 ou superior e o Google Chrome (usado pelo Selenium)
+- Um projeto no [Supabase](https://supabase.com)
+- Uma chave da [API do Gemini](https://aistudio.google.com)
 
-[`presentation/`](presentation/README.md)
+### 1. Banco de dados
 
----
+1. Crie um projeto no Supabase.
+2. Execute o script `src/coletor/setup_coleta.sql` no SQL Editor.
+3. Crie os buckets de Storage `panfletos` e `produtos` (o de `produtos` deve ser público), caso o script não os crie.
 
-## 👥 Equipe
+### 2. Coletor
 
-Projeto desenvolvido por:
+```bash
+cd src/coletor
+python -m venv .venv
+.venv\Scripts\activate        # no Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Copie `chaves.env.example` para `chaves.env` e preencha as variáveis:
+
+| Variável | Descrição |
+|---|---|
+| `SUPABASE_URL` | Endereço do projeto no Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Chave de serviço do Supabase (**secreta**, só para o coletor) |
+| `GEMINI_API_KEY` | Chave da API do Gemini |
+| `GEMINI_MODEL` | Nome do modelo do Gemini a usar |
+| `INSTAGRAM_USUARIO` / `INSTAGRAM_SENHA` | Conta usada pelo robô para entrar no Instagram |
+
+Uso:
+
+```bash
+python coleta.py --login        # primeira vez: entra no Instagram e guarda a sessão
+python coleta.py --so-coletar   # baixa os panfletos novos
+python leitor.py                # lê os panfletos pendentes e grava as ofertas
+python coleta.py                # coleta e já lê em seguida
+```
+
+Outras ferramentas: `preencher_imagens.py` (recorta as fotos dos produtos dos panfletos já lidos), `limpeza.py` (remove dados antigos, com modo de simulação), `enviar_manual.py` (envia panfletos salvos no computador) e `galeria_imagens.py` (galeria HTML para conferir as fotos).
+
+### 3. Aplicativo
+
+```bash
+cd src/App
+npm install
+```
+
+Copie `.env.example` para `.env` e preencha:
+
+```
+EXPO_PUBLIC_SUPABASE_URL=
+EXPO_PUBLIC_SUPABASE_ANON_KEY=
+```
+
+Depois, inicie o app:
+
+```bash
+npx expo start
+```
+
+## Segurança
+
+- A chave `service_role` do Supabase fica **somente** no coletor e nunca no app.
+- O app usa apenas a chave pública (`anon`), e o acesso aos dados é controlado pelas políticas de segurança por linha (RLS) do Supabase.
+- Arquivos `.env`, `chaves.env` e a sessão do navegador do robô estão no `.gitignore` e não devem ser enviados ao repositório.
+
+## Aviso e limitações
+
+- Os dados vêm dos panfletos publicados pelos próprios supermercados. Preços, estoque e validade valem conforme o panfleto e podem mudar na loja.
+- A leitura é feita por IA e pode errar. Por isso o sistema descarta leituras de baixa confiança.
+- O MelhorCompra não tem vínculo com os supermercados citados.
+- A automação do navegador no Instagram deve respeitar os termos de uso da plataforma. Use uma conta dedicada e consulte as regras vigentes antes de operar o coletor.
+
+## Próximos passos
+
+- Assistente (chatbot) para tirar dúvidas sobre ofertas dentro do app
+- Comparação de preço por quilo e por litro entre embalagens de tamanhos diferentes
+- Mais supermercados e mais cidades
+- Publicação do aplicativo
+
+## Autores
 
 - **José Mateus F. de O. Paula**
 - **Yuta Katagiri**
-
----
-
-## 📌 Status do projeto
-
-**Em desenvolvimento.**
-
-O melhorcompra está em evolução contínua, com novas funcionalidades, melhorias técnicas e aprimoramentos sendo desenvolvidos progressivamente.
-
----
-
-*melhorcompra — Compare. Economize. Compre melhor.*
