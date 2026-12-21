@@ -1,56 +1,131 @@
-COLETOR DE PANFLETOS - COMO USAR
+# Coletor de panfletos
 
-O QUE TEM NESTA PASTA
-- chaves.env ........... AQUI VOCE COLA AS CHAVES (e o unico arquivo que voce edita)
-- teste_gemini.py ...... TESTE 1: confere se a chave e o modelo do Gemini funcionam (so texto)
-- teste_panfleto.py .... TESTE 2: le panfletos de verdade com o Gemini (sem banco)
-- teste_banco.py ....... TESTE 3: confere o acesso ao banco (Supabase)
-- limpeza.py ........... apaga imagens e ofertas antigas (python limpeza.py so simula)
-- enviar_manual.py ..... envia panfletos salvos no computador para o banco (sem Instagram)
-- panfletos_teste/ ..... imagens usadas no teste 2 (ja vem com 2 panfletos do VN Autosservico)
-- coleta.py ............ tira os prints do Instagram (Selenium)
-- leitor.py ............ le os prints com o Gemini e grava no banco
-- prompt_panfleto.txt .. o pedido que e enviado ao Gemini
-- setup_coleta.sql ..... rodar no SQL Editor do Supabase (passo do banco)
-- requirements.txt ..... lista de bibliotecas do Python
+Pipeline em Python que baixa os panfletos de ofertas publicados por supermercados no Instagram, usa o Gemini para ler cada imagem e grava produtos, ofertas e fotos no Supabase. É a base de dados do aplicativo MelhorCompra.
 
-PASSO A PASSO (so a API do Gemini, por enquanto)
-1. Extraia esta pasta em algum lugar do computador.
-2. Abra o arquivo chaves.env (Bloco de Notas ou VS Code).
-3. Na linha GEMINI_API_KEY=, apague COLE_AQUI_A_CHAVE_DO_GEMINI e cole a sua chave
-   no lugar. Sem aspas e sem espacos. Salve o arquivo.
-4. Abra o terminal DENTRO desta pasta. No Windows: abra a pasta no Explorador de
-   Arquivos, clique na barra de endereco, digite cmd e aperte Enter.
-5. Instale as bibliotecas:
-       pip install -r requirements.txt
-   (se o pip nao for reconhecido, use: py -m pip install -r requirements.txt)
-6. TESTE 1 (so confere a chave e o modelo):
-       python teste_gemini.py
-   (ou: py teste_gemini.py)
-   Se aparecer "API configurada com sucesso!", esta pronto.
-   Se der erro de modelo, o proprio teste lista os nomes disponiveis: copie um deles
-   para a linha GEMINI_MODEL= do chaves.env e rode o teste de novo.
-7. TESTE 2 (le os panfletos da pasta panfletos_teste e mostra as ofertas):
-       python teste_panfleto.py
-   Ele mostra preco, produto, marca e confianca de cada oferta e salva o resultado
-   completo em arquivos resultado_*.json. CONFIRA OS PRECOS olhando as imagens.
-   Para testar com outro panfleto, coloque a imagem (png ou jpg) na pasta
-   panfletos_teste ou rode: python teste_panfleto.py caminho\da\imagem.jpg
+## Fluxo
 
-DEPOIS (banco e coleta)
-- Rodar o setup_coleta.sql no SQL Editor do Supabase.
-- Preencher SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no chaves.env
-  (o proprio chaves.env explica onde achar cada uma).
-- TESTE 3: python teste_banco.py  (confere a URL, a chave, as tabelas e o bucket)
-- SEM Instagram (para testar o leitor ou quando o coleta.py nao funcionar):
-    python enviar_manual.py vnautosservico   (envia as imagens de panfletos_teste)
-    python leitor.py                         (le e grava as ofertas)
-- COM Instagram:
-    python coleta.py --login   (uma vez, para entrar no Instagram)
-    python coleta.py           (coleta os prints E ja le e grava as ofertas, tudo de uma vez)
-    python coleta.py --so-coletar   (so coleta, sem ler; depois: python leitor.py)
-- AGENDAR: o rodar_coleta.bat chama o coleta.py; use o Agendador de Tarefas do Windows.
+```
+Instagram ──► coleta.py ──► Storage (panfletos) + tabela panfleto [pendente]
+                                      │
+                                      ▼
+                  leitor.py ──► Gemini ──► produto, oferta e foto recortada
+                                      │
+                                      ▼
+                         panfleto [lido]  (ou [erro])
+```
 
-CUIDADOS
-- NUNCA suba o chaves.env para o GitHub (o .gitignore ja bloqueia) nem mande print dele.
-- No Instagram, use uma conta so para isso, nao a sua pessoal.
+1. `coleta.py` percorre os perfis dos supermercados ativos, baixa as imagens dos posts dos últimos 7 dias (carrosséis completos, até 20 imagens) e registra cada imagem como `pendente`.
+2. `leitor.py` lê cada panfleto pendente com o Gemini e grava os produtos e as ofertas.
+3. As fotos dos produtos são recortadas do próprio panfleto e enviadas ao bucket `produtos`.
+
+## Pré-requisitos
+
+- Python 3.13 e Google Chrome (usado pelo Selenium)
+- Projeto no Supabase com o banco preparado (veja [Banco de dados](#banco-de-dados))
+- Chave da API do Gemini
+- Uma conta do Instagram para o robô (recomendado: conta dedicada, não a pessoal)
+
+## Instalação
+
+```bash
+cd src/coletor
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+No PowerShell, a ativação pode ser bloqueada pela política de execução. Duas saídas: liberar para o seu usuário com `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, ou usar o Python do ambiente direto, sem ativar: `.venv\Scripts\python.exe coleta.py`.
+
+## Configuração
+
+Copie `chaves.env.example` para `chaves.env` e preencha. O arquivo `chaves.env` está no `.gitignore` e nunca deve ser enviado ao GitHub.
+
+| Variável | Descrição |
+|---|---|
+| `SUPABASE_URL` | Endereço do projeto no Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Chave de serviço do Supabase. **Secreta**: só o coletor usa, nunca o app |
+| `GEMINI_API_KEY` | Chave da API do Gemini |
+| `GEMINI_MODEL` | Nome do modelo do Gemini a usar |
+| `INSTAGRAM_USUARIO` | Usuário da conta do robô |
+| `INSTAGRAM_SENHA` | Senha da conta do robô |
+
+## Uso
+
+Na primeira vez, entre no Instagram para criar a sessão do navegador (guardada em `chrome_robo/`, que também não vai para o Git):
+
+```bash
+python coleta.py --login
+```
+
+Rotina normal:
+
+```bash
+python coleta.py                # coleta os panfletos novos e já lê em seguida
+python coleta.py --so-coletar   # só baixa as imagens
+python leitor.py                # lê os panfletos pendentes
+python preencher_imagens.py     # simula o preenchimento das fotos (grava recortes de teste)
+python preencher_imagens.py --gravar
+```
+
+## Scripts
+
+| Script | O que faz | Comandos |
+|---|---|---|
+| `coleta.py` | Coleta os panfletos dos perfis e, no fim, chama o leitor | `--login`, `--so-coletar` |
+| `leitor.py` | Lê os panfletos pendentes com o Gemini e grava produtos, ofertas e fotos | sem opções |
+| `preencher_imagens.py` | Recorta do panfleto a foto dos produtos que ainda não têm imagem | `--gravar`, `--max-panfletos N`, `--incluir-com-preco` |
+| `limpeza.py` | Apaga imagens e ofertas antigas | sem opções simula; `--apagar` apaga de verdade |
+| `enviar_manual.py` | Envia ao banco panfletos salvos no computador, sem passar pelo Instagram | `python enviar_manual.py <perfil> [imagens ou pasta]` |
+| `galeria_imagens.py` | Gera `galeria_produtos.html` para conferir as fotos gravadas (só lê o banco) | sem opções |
+| `rodar_coleta.bat` | Executa `coleta.py` gravando a saída em `log.txt`; serve para agendar no Agendador de Tarefas do Windows | |
+
+## Como o leitor trata os dados
+
+- O prompt de extração fica em [`prompts/panfleto.txt`](prompts/panfleto.txt) e pede ao Gemini um JSON com produto, marca, quantidade, unidade, preços (varejo, clube, atacado e "de"), condição, variações e categoria.
+- Cada produto recebe uma chave normalizada (nome, marca, quantidade e unidade, sem acento nem maiúsculas), o que impede o mesmo item de ser cadastrado duas vezes por panfletos diferentes.
+- Leituras de baixa confiança ou sem preço legível são descartadas.
+- As caixas das fotos passam por validação (tamanho, proporção, sobreposição) antes do recorte.
+- Cada panfleto termina como `lido` ou `erro`. Falhas passageiras da API e cota diária esgotada não geram `erro`: o panfleto continua `pendente` para a próxima execução.
+
+## Banco de dados
+
+O script [`setup_coleta.sql`](setup_coleta.sql) prepara as tabelas e os buckets para o coletor. Execute-o no SQL Editor do Supabase. Ele pode ser rodado mais de uma vez. As tabelas base (`supermercado`, `panfleto`, `produto`, `oferta`) precisam existir antes.
+
+## Problemas comuns
+
+**Erro 429 "per day" / cota diária esgotada.** O nível gratuito do Gemini tem uma cota diária baixa por modelo (20 requisições por dia no modelo usado nos testes). O leitor para sozinho depois de 3 falhas seguidas, e os panfletos seguem `pendente`. Rode de novo no dia seguinte, ou ative o faturamento no projeto do Google AI Studio.
+
+**Erro 503 ou 429 por minuto.** Instabilidade ou limite por minuto. O leitor espera e tenta de novo. Se aparecer com frequência, aumente `PAUSA_ENTRE_CHAMADAS` em `leitor.py`.
+
+**Panfleto preso em `erro`.** Para tentar de novo, volte o status para pendente no Supabase:
+
+```sql
+update panfleto set status = 'pendente', erro = null where status = 'erro';
+```
+
+**Sessão do Instagram expirada.** Rode `python coleta.py --login`. Se houver verificação em duas etapas ou tela diferente, o login automático não funciona e é preciso entrar manualmente.
+
+**`ModuleNotFoundError`.** O ambiente virtual não está ativo ou as dependências não foram instaladas: `pip install -r requirements.txt`.
+
+## Estrutura da pasta
+
+```
+coletor/
+├── coleta.py
+├── leitor.py
+├── preencher_imagens.py
+├── limpeza.py
+├── enviar_manual.py
+├── galeria_imagens.py
+├── prompts/
+│   └── panfleto.txt
+├── setup_coleta.sql
+├── requirements.txt
+├── chaves.env.example
+├── rodar_coleta.bat
+└── README.md
+```
+
+## Aviso
+
+A automação do navegador no Instagram deve respeitar os termos de uso da plataforma. Use uma conta dedicada e confira as regras vigentes antes de operar o coletor. O projeto não tem vínculo com os supermercados citados, e os preços valem conforme o panfleto.
