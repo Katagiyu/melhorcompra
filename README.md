@@ -7,7 +7,7 @@
 App móvel e coletor automático que transformam os panfletos de ofertas publicados no Instagram em dados organizados e comparáveis.
 
 ![React Native](https://img.shields.io/badge/React_Native-Expo-000020?logo=expo&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13+-3776AB?logo=python&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)
 ![Status](https://img.shields.io/badge/status-em_desenvolvimento-orange)
@@ -91,7 +91,7 @@ flowchart LR
 ### Pré-requisitos
 
 - Node.js e npm
-- Python 3.10 ou superior e o Google Chrome (usado pelo Selenium)
+- Python 3.13 ou superior e o Google Chrome (usado pelo Selenium)
 - Um projeto no [Supabase](https://supabase.com)
 - Uma chave da [API do Gemini](https://aistudio.google.com)
 
