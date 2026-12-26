@@ -1,7 +1,0 @@
-chaves.env
-.env
-chrome_robo/
-__pycache__/
-*.pyc
-log.txt
-erro_*.png

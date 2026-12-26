@@ -8,3 +8,16 @@ galeria_*.html
 venv/
 node_modules/
 .expo/
+log.txt
+erro_*.png
+
+# segredos e sessoes
+chaves.env
+.env
+.env.*
+!*.env.example
+chrome_robo/
+
+# python
+__pycache__/
+*.pyc
